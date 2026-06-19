@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKR Finance Tools — 11 Free Calculators for Pakistan: Tax, EMI, Zakat, Bijli Bill & More</title>
+<meta name="description" content="Free Pakistani finance calculators: FBR income tax 2025-26, freelancer tax, loan EMI with amortization schedule, Zakat, electricity bill, currency converter, GST, profit margin, savings and gold value.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#122019;
+  --ink-soft:#3d5247;
+  --canvas:#eef6ef;
+  --card:#ffffff;
+  --field:#fbfdfb;
+  --emerald:#0d8a5f;
+  --emerald-deep:#076246;
+  --marigold:#ffb100;
+  --rose:#ff2e63;
+  --teal:#149aa8;
+  --line:#d8e6dc;
+  --radius:18px;
+  --shadow-pop:0 10px 0 -4px rgba(13,138,95,.18), 0 18px 40px -18px rgba(18,32,25,.25);
+}
+body[data-theme="dark"]{
+  --ink:#e9f3ec;
+  --ink-soft:#a8bdb1;
+  --canvas:#0c1511;
+  --card:#142019;
+  --field:#0f1a14;
+  --line:#27402f;
+  --shadow-pop:0 10px 0 -4px rgba(0,0,0,.35), 0 18px 40px -18px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255,177,0,.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 20%, rgba(20,154,168,.12), transparent 55%),
+    var(--canvas);
+  color:var(--ink);
+  min-height:100vh;
+  transition:background .3s,color .3s;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+
+/* ---------- header ---------- */
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:14px}
+.coin{
+  width:52px;height:52px;border-radius:50%;
+  background:conic-gradient(from 210deg, var(--marigold), #ffd866 35%, var(--marigold) 60%, #e89c00);
+  display:grid;place-items:center;
+  font-family:'Unbounded',sans-serif;font-weight:900;font-size:20px;color:#5b3c00;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.15), 0 6px 14px -4px rgba(232,156,0,.55);
+  animation:coinPop .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes coinPop{from{transform:scale(.4) rotate(-30deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.brand h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,28px);letter-spacing:-.5px}
+.brand h1 em{font-style:normal;color:var(--emerald)}
+.toolbar{display:flex;gap:8px;align-items:center}
+.tbtn{
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:9px 16px;font:800 13px 'Manrope';cursor:pointer;
+  transition:transform .15s, background .2s;
+}
+.tbtn:hover{transform:translateY(-1px)}
+.tbtn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.urdu{
+  font-family:'Noto Nastaliq Urdu',serif;font-size:19px;color:var(--emerald);
+  background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 18px 12px;
+  box-shadow:0 4px 0 -1px rgba(13,138,95,.15);
+}
+.tagline{width:100%;color:var(--ink-soft);font-weight:500;font-size:15px;max-width:680px}
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border:1.5px solid var(--line);
+  border-radius:22px;padding:8px;margin:22px 0 28px;
+}
+.tab{
+  font-family:'Manrope',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:.2px;
+  border:0;background:transparent;color:var(--ink-soft);
+  padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  transition:color .25s, background .25s, transform .15s;
+}
+.tab:hover{color:var(--ink);transform:translateY(-1px)}
+.tab.active{color:#fff;background:linear-gradient(135deg,var(--emerald),var(--emerald-deep));box-shadow:0 6px 16px -6px rgba(13,138,95,.6)}
+.tab:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+@media(max-width:560px){.tabs{border-radius:16px}.tab{padding:9px 13px;font-size:12.5px}}
+
+/* ---------- layout ---------- */
+.panel{display:none;grid-template-columns:1.05fr .95fr;gap:26px;animation:fadeUp .45s ease both}
+.panel.active{display:grid}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:840px){.panel{grid-template-columns:1fr}}
+
+/* ---------- input card ---------- */
+.inputs{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-pop);height:max-content;
+}
+.inputs h2{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+.inputs .sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:22px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px;flex-wrap:wrap}
+label{font-weight:700;font-size:14px}
+.hint{font-size:12px;color:var(--ink-soft)}
+.amount-box{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--field);transition:border-color .2s, box-shadow .2s}
+.amount-box:focus-within{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(13,138,95,.12)}
+.amount-box .cur{font-weight:800;color:var(--emerald);font-size:13px}
+.amount-box input, .amount-box select{border:0;background:transparent;outline:0;width:100%;font:700 16px 'Manrope',sans-serif;color:var(--ink)}
+.amount-box select{cursor:pointer}
+.amount-box.small input{font-size:14px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:999px;margin-top:12px;
+  background:linear-gradient(90deg,var(--emerald) var(--fill,40%),var(--line) var(--fill,40%));
+  cursor:pointer;border:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:#fff;border:6px solid var(--emerald);
+  box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:6px solid var(--emerald);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+input[type=range]:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.toggle{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:max-content}
+.toggle button{border:0;background:var(--field);font:800 12.5px 'Manrope';padding:8px 14px;cursor:pointer;color:var(--ink-soft)}
+.toggle button.on{background:var(--marigold);color:#4a3000}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+@media(max-width:480px){.zgrid{grid-template-columns:1fr}}
+.ghostbtn{
+  border:2px dashed var(--line);background:transparent;color:var(--ink-soft);
+  font:800 13px 'Manrope';padding:10px 16px;border-radius:12px;cursor:pointer;width:100%;
+  transition:border-color .2s,color .2s;margin-top:4px;
+}
+.ghostbtn:hover{border-color:var(--emerald);color:var(--emerald)}
+.swapbtn{
+  border:1.5px solid var(--line);background:var(--field);border-radius:50%;width:42px;height:42px;
+  font-size:18px;cursor:pointer;color:var(--emerald);display:grid;place-items:center;margin:6px auto;
+  transition:transform .3s;
+}
+.swapbtn:hover{transform:rotate(180deg)}
+
+/* ---------- receipt ---------- */
+.receipt{
+  position:relative;background:var(--card);border-radius:var(--radius);
+  border:1.5px solid var(--line);box-shadow:var(--shadow-pop);
+  padding:0 0 22px;overflow:hidden;height:max-content;
+}
+.receipt::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;
+  background:radial-gradient(circle at 10px -4px, transparent 9px, var(--canvas) 10px);
+  background-size:24px 14px;background-position:6px 0;
+}
+.r-head{
+  background:linear-gradient(120deg,var(--emerald) 0%,var(--emerald-deep) 55%, #04483a 100%);
+  color:#fff;padding:20px 26px 18px;position:relative;overflow:hidden;
+}
+.r-head::before{
+  content:"₨";position:absolute;right:-6px;top:-26px;
+  font:900 110px 'Unbounded';color:rgba(255,255,255,.08);transform:rotate(12deg);
+}
+.r-head .eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#bfe9d4;margin-bottom:6px}
+.big-num{font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(28px,4.6vw,40px);letter-spacing:-1px;line-height:1.05;word-break:break-word}
+.big-num small{font-size:.42em;font-weight:700;color:var(--marigold);vertical-align:middle;margin-right:6px}
+.r-head .per{font-size:13px;color:#cfeede;font-weight:600;margin-top:6px}
+.inwords{font-size:12px;color:#ffe9b3;font-weight:600;margin-top:8px;font-style:italic}
+.r-body{padding:18px 26px 6px}
+.r-row{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1.5px dashed var(--line);font-size:14.5px;gap:12px}
+.r-row:last-of-type{border-bottom:0}
+.r-row .k{color:var(--ink-soft);font-weight:600}
+.r-row .v{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.r-row .v.pos{color:var(--emerald)}
+.r-row .v.neg{color:var(--rose)}
+.meter{margin:14px 26px 4px}
+.meter .bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line)}
+.meter .seg{transition:width .8s cubic-bezier(.3,1,.3,1)}
+.seg.take{background:linear-gradient(90deg,var(--emerald),#19b87f)}
+.seg.tax{background:linear-gradient(90deg,var(--rose),#ff6b93)}
+.seg.int{background:linear-gradient(90deg,var(--marigold),#ffce55)}
+.legend{display:flex;gap:18px;margin-top:9px;font-size:12px;font-weight:700;color:var(--ink-soft);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dot.g{background:var(--emerald)} .dot.r{background:var(--rose)} .dot.y{background:var(--marigold)}
+.stamp{
+  margin:16px 26px 0;display:inline-block;
+  font:800 11px 'Manrope';letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--emerald);border:2px solid var(--emerald);border-radius:8px;
+  padding:6px 12px;transform:rotate(-2deg);background:rgba(13,138,95,.06);
+}
+.stamp.warn{color:#b07300;border-color:var(--marigold);background:rgba(255,177,0,.1)}
+.barcode{margin:18px 26px 0;height:30px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 11px);
+  opacity:.65;border-radius:2px;
+}
+.slab-list{margin:6px 26px 0;font-size:12.5px;color:var(--ink-soft)}
+.slab-list .sl{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dotted var(--line)}
+.slab-list .sl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.share-row{display:flex;gap:10px;margin:16px 26px 0;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:10px;padding:10px 16px;font:800 13px 'Manrope';cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:transform .15s, opacity .2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.wa{background:#25D366;color:#fff;box-shadow:0 6px 14px -6px rgba(37,211,102,.7)}
+.btn.print{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+
+/* ---------- amortization & compare ---------- */
+.amort{display:none;max-height:300px;overflow:auto;margin:14px 26px 0;border:1.5px solid var(--line);border-radius:12px}
+.amort.open{display:block}
+.amort table{width:100%;border-collapse:collapse;font-size:12px}
+.amort th{position:sticky;top:0;background:var(--emerald);color:#fff;padding:8px 10px;text-align:right;font-weight:800}
+.amort th:first-child{text-align:left}
+.amort td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink-soft)}
+.amort td:first-child{text-align:left;color:var(--ink);font-weight:800}
+.amort tr.yr td{background:rgba(13,138,95,.07);color:var(--emerald);font-weight:800}
+.compare{display:none;margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
+.compare.open{display:block}
+.vsline{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:7px 0;border-bottom:1px dotted var(--line)}
+.vsline .win{color:var(--emerald)}
+
+/* ---------- extras ---------- */
+.xtra{
+  margin-top:30px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-pop);
+}
+.xtra h2{font-family:'Unbounded',sans-serif;font-size:16px;margin-bottom:6px}
+.xtra .sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px}
+.embed-code{
+  width:100%;font:600 12.5px monospace;color:var(--emerald);background:var(--field);
+  border:1.5px solid var(--line);border-radius:12px;padding:14px;resize:none;height:84px;margin-top:12px;
+}
+details.faq{border-bottom:1.5px dashed var(--line);padding:14px 4px}
+details.faq summary{font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.faq summary::after{content:"+";font:900 18px 'Unbounded';color:var(--emerald);transition:transform .25s}
+details.faq[open] summary::after{transform:rotate(45deg)}
+details.faq p{margin-top:10px;font-size:13.5px;color:var(--ink-soft);line-height:1.7}
+.note{
+  margin-top:26px;background:var(--card);border:1.5px dashed var(--line);border-radius:14px;
+  padding:16px 20px;font-size:13px;color:var(--ink-soft);line-height:1.65;
+}
+.note b{color:var(--ink)}
+.statusline{font-size:12px;font-weight:700;margin-top:10px;color:var(--teal)}
+
+/* ---------- urdu mode ---------- */
+body[data-lang="ur"] .tab, body[data-lang="ur"] label, body[data-lang="ur"] .inputs h2,
+body[data-lang="ur"] .eyebrow, body[data-lang="ur"] .btn, body[data-lang="ur"] .ghostbtn{
+  font-family:'Noto Nastaliq Urdu',serif;letter-spacing:0;line-height:1.9;
+}
+body[data-lang="ur"] .tab{font-size:15px;padding-bottom:14px}
+body[data-lang="ur"] label{font-size:16px}
+body[data-lang="ur"] .eyebrow{text-transform:none;font-size:14px;letter-spacing:0}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff !important}
+  .masthead,.tabs,.tagline,.note,.xtra,.share-row,.inputs,.toolbar,.urdu{display:none !important}
+  .panel{display:none !important}
+  .panel.active{display:block !important}
+  .receipt{box-shadow:none;border:1px solid #999;page-break-inside:avoid}
+  .amort{max-height:none;overflow:visible}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body data-theme="light" data-lang="en">
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="coin">₨</div>
+      <h1>PKR <em>Finance Tools</em></h1>
+    </div>
+    <div class="toolbar">
+      <button class="tbtn" id="langBtn" type="button">اردو</button>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+    <div class="urdu">آسان حساب، سیدھا جواب</div>
+    <p class="tagline">Eleven free calculators built for Pakistan: FBR income tax, freelancer tax, loan installments with full schedule, Zakat, bijli bill, live currency rates, GST, profit margin, savings, gold value and rupees in words.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Calculators">
+    <button class="tab active" role="tab" aria-selected="true" data-panel="tax" data-ur="انکم ٹیکس">Income Tax</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="free" data-ur="فری لانسر ٹیکس">Freelancer Tax</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="emi" data-ur="قرض قسط">Loan EMI</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="zakat" data-ur="زکوٰۃ">Zakat</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="bill" data-ur="بجلی کا بل">Bijli Bill</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="fx" data-ur="کرنسی">Currency</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="gst" data-ur="سیلز ٹیکس">GST</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="margin" data-ur="منافع">Profit Margin</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="save" data-ur="بچت اسکیم">Savings</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="gold" data-ur="سونا">Gold Value</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="words" data-ur="الفاظ میں">In Words</button>
+  </nav>
+
+  <!-- ============ 1. SALARY TAX ============ -->
+  <section class="panel active" id="panel-tax">
+    <div class="inputs">
+      <h2 data-ur="تنخواہ ٹیکس کیلکولیٹر">Salary Tax Calculator</h2>
+      <p class="sub">For salaried individuals, FBR slabs for tax year 2026 (FY 2025-26).</p>
+      <div class="field">
+        <div class="label-row">
+          <label for="salaryIn" data-ur="آپ کی تنخواہ">Your salary</label>
+          <div class="toggle" id="salaryMode">
+            <button class="on" data-mode="monthly" type="button" data-ur="ماہانہ">Monthly</button>
+            <button data-mode="annual" type="button" data-ur="سالانہ">Annual</button>
+          </div>
+        </div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="salaryIn" type="text" inputmode="numeric" value="150,000" aria-label="Salary amount"></div>
+        <input type="range" id="salaryRange" min="0" max="1000000" step="5000" value="150000" aria-label="Salary slider">
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="ماہانہ خالص آمدنی">Monthly take-home</div>
+        <div class="big-num"><small>PKR</small><span id="taxTakeHomeM">0</span></div>
+        <div class="inwords" id="taxWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Annual taxable income</span><span class="v" id="taxAnnualInc">—</span></div>
+        <div class="r-row"><span class="k">Annual income tax</span><span class="v neg" id="taxAnnual">—</span></div>
+        <div class="r-row"><span class="k">Monthly tax deduction</span><span class="v neg" id="taxMonthly">—</span></div>
+        <div class="r-row"><span class="k">Annual take-home</span><span class="v pos" id="taxTakeHomeA">—</span></div>
+        <div class="r-row"><span class="k">Effective tax rate</span><span class="v" id="taxRate">—</span></div>
+      </div>
+      <div class="meter">
+        <div class="bar"><div class="seg take" id="segTake" style="width:100%"></div><div class="seg tax" id="segTax" style="width:0%"></div></div>
+        <div class="legend"><span><i class="dot g"></i>Take-home</span><span><i class="dot r"></i>Income tax</span></div>
+      </div>
+      <div class="slab-list" id="slabBreak"></div>
+      <div class="stamp" id="taxStamp">Tax year 2026 · FBR salaried slabs</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="tax" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. FREELANCER TAX ============ -->
+  <section class="panel" id="panel-free">
+    <div class="inputs">
+      <h2 data-ur="فری لانسر ٹیکس کیلکولیٹر">Freelancer Tax Calculator</h2>
+      <p class="sub">IT &amp; IT-enabled service exports — final tax on gross receipts (Sec 154A).</p>
+      <div class="field">
+        <div class="label-row">
+          <label for="freeIn" data-ur="ایکسپورٹ آمدنی">Your export income</label>
+          <div class="toggle" id="freeMode">
+            <button class="on" data-mode="monthly" type="button" data-ur="ماہانہ">Monthly</button>
+            <button data-mode="annual" type="button" data-ur="سالانہ">Annual</button>
+          </div>
+        </div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="freeIn" type="text" inputmode="numeric" value="300,000" aria-label="Export income"></div>
+        <input type="range" id="freeRange" min="0" max="2000000" step="10000" value="300000" aria-label="Income slider">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label data-ur="پی ایس ای بی رجسٹریشن">PSEB registered?</label>
+          <div class="toggle" id="psebMode">
+            <button class="on" data-mode="yes" type="button" data-ur="ہاں">Yes — 0.25%</button>
+            <button data-mode="no" type="button" data-ur="نہیں">No — 1%</button>
+          </div>
+        </div>
+        <div class="hint">PSEB registration cuts your final tax rate from 1% to just 0.25% of receipts.</div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="سالانہ ٹیکس">Annual tax</div>
+        <div class="big-num"><small>PKR</small><span id="freeOut">0</span></div>
+        <div class="inwords" id="freeWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Annual export receipts</span><span class="v" id="freeAnnual">—</span></div>
+        <div class="r-row"><span class="k">Tax rate applied</span><span class="v" id="freeRate">—</span></div>
+        <div class="r-row"><span class="k">Monthly tax</span><span class="v neg" id="freeMonthly">—</span></div>
+        <div class="r-row"><span class="k">If you were salaried instead</span><span class="v neg" id="freeVsSalary">—</span></div>
+        <div class="r-row"><span class="k">Your saving vs salary tax</span><span class="v pos" id="freeSaving">—</span></div>
+      </div>
+      <div class="stamp" id="freeStamp">Final tax regime · IT exports</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="free" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. EMI ============ -->
+  <section class="panel" id="panel-emi">
+    <div class="inputs">
+      <h2 data-ur="قرض قسط کیلکولیٹر">Loan Installment (EMI) Calculator</h2>
+      <p class="sub">Personal, car, home or business loans from any bank.</p>
+      <div class="field">
+        <div class="label-row"><label for="loanIn" data-ur="قرض کی رقم">Loan amount</label><span class="hint">PKR</span></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="loanIn" type="text" inputmode="numeric" value="2,000,000" aria-label="Loan amount"></div>
+        <input type="range" id="loanRange" min="50000" max="50000000" step="50000" value="2000000" aria-label="Loan amount slider">
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="rateIn" data-ur="سالانہ شرح سود">Annual interest / markup rate</label><span class="hint" id="rateHint">18%</span></div>
+        <input type="range" id="rateIn" min="1" max="40" step="0.25" value="18" aria-label="Interest rate">
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="tenureIn" data-ur="مدت">Tenure</label><span class="hint" id="tenureHint">5 years</span></div>
+        <input type="range" id="tenureIn" min="1" max="25" step="1" value="5" aria-label="Loan tenure in years">
+      </div>
+      <button class="ghostbtn" id="cmpToggle" type="button" data-ur="دوسرے قرض سے موازنہ کریں">+ Compare with another loan</button>
+      <div class="compare" id="cmpBox">
+        <div class="field">
+          <div class="label-row"><label for="loanIn2" data-ur="قرض ب: رقم">Loan B: amount</label></div>
+          <div class="amount-box small"><span class="cur">PKR</span><input id="loanIn2" type="text" inputmode="numeric" value="2,000,000"></div>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="rateIn2" data-ur="قرض ب: شرح">Loan B: rate</label><span class="hint" id="rateHint2">15%</span></div>
+          <input type="range" id="rateIn2" min="1" max="40" step="0.25" value="15">
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="tenureIn2" data-ur="قرض ب: مدت">Loan B: tenure</label><span class="hint" id="tenureHint2">5 years</span></div>
+          <input type="range" id="tenureIn2" min="1" max="25" step="1" value="5">
+        </div>
+        <div id="cmpResult"></div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="ماہانہ قسط">Monthly installment</div>
+        <div class="big-num"><small>PKR</small><span id="emiOut">0</span></div>
+        <div class="inwords" id="emiWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Principal amount</span><span class="v" id="emiPrincipal">—</span></div>
+        <div class="r-row"><span class="k">Total interest paid</span><span class="v neg" id="emiInterest">—</span></div>
+        <div class="r-row"><span class="k">Total payment</span><span class="v" id="emiTotal">—</span></div>
+        <div class="r-row"><span class="k">Interest as % of loan</span><span class="v" id="emiPct">—</span></div>
+      </div>
+      <div class="meter">
+        <div class="bar"><div class="seg take" id="segPrin" style="width:60%"></div><div class="seg int" id="segInt" style="width:40%"></div></div>
+        <div class="legend"><span><i class="dot g"></i>Principal</span><span><i class="dot y"></i>Interest</span></div>
+      </div>
+      <div class="share-row">
+        <button class="btn print" type="button" id="amortBtn" data-ur="شیڈول دیکھیں">📋 View schedule</button>
+        <button class="btn wa" type="button" data-share="emi" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="amort" id="amortBox"></div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. ZAKAT ============ -->
+  <section class="panel" id="panel-zakat">
+    <div class="inputs">
+      <h2 data-ur="زکوٰۃ کیلکولیٹر">Zakat Calculator</h2>
+      <p class="sub">Enter today's value of each asset held for one full lunar year.</p>
+      <div class="zgrid">
+        <div class="field"><label for="zCash" data-ur="نقدی اور بینک">Cash &amp; bank balance</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zCash" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+        <div class="field"><label for="zGold" data-ur="سونا">Gold (market value)</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zGold" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+        <div class="field"><label for="zSilver" data-ur="چاندی">Silver (market value)</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zSilver" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+        <div class="field"><label for="zBiz" data-ur="کاروباری مال">Business stock &amp; investments</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zBiz" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+        <div class="field"><label for="zDebt" data-ur="قابل وصول رقم">Money owed to you</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zDebt" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+        <div class="field"><label for="zLiab" data-ur="واجبات">Your liabilities (minus)</label>
+          <div class="amount-box" style="margin-top:8px"><span class="cur">PKR</span><input id="zLiab" class="zin" type="text" inputmode="numeric" value="0"></div></div>
+      </div>
+      <div class="field" style="margin-top:6px">
+        <div class="label-row"><label for="zNisab" data-ur="نصاب">Nisab threshold (silver basis)</label><span class="hint">edit with today's rate</span></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="zNisab" class="zin" type="text" inputmode="numeric" value="200,000"></div>
+        <div class="hint" style="margin-top:8px">Nisab = value of 612.36 g silver. Update this with today's silver rate before relying on the result.</div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="واجب زکوٰۃ">Zakat payable</div>
+        <div class="big-num"><small>PKR</small><span id="zakOut">0</span></div>
+        <div class="inwords" id="zakWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Total assets</span><span class="v" id="zakAssets">—</span></div>
+        <div class="r-row"><span class="k">Liabilities deducted</span><span class="v neg" id="zakLiab">—</span></div>
+        <div class="r-row"><span class="k">Net zakatable wealth</span><span class="v pos" id="zakNet">—</span></div>
+        <div class="r-row"><span class="k">Nisab threshold</span><span class="v" id="zakNisab">—</span></div>
+      </div>
+      <div class="stamp" id="zakStamp">Enter your assets to begin</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="zakat" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. BIJLI BILL ============ -->
+  <section class="panel" id="panel-bill">
+    <div class="inputs">
+      <h2 data-ur="بجلی بل کیلکولیٹر">Bijli Bill Estimator</h2>
+      <p class="sub">Domestic slab-wise estimate. Rates are editable — set them from your latest bill or your DISCO's current tariff sheet.</p>
+      <div class="field">
+        <div class="label-row"><label for="unitsIn" data-ur="یونٹس">Units consumed</label><span class="hint" id="unitsHint">300 units</span></div>
+        <input type="range" id="unitsIn" min="0" max="1500" step="10" value="300" aria-label="Units consumed">
+      </div>
+      <div class="zgrid">
+        <div class="field"><label class="hint">Rate: 1–100 units</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r1" class="brate" type="text" inputmode="decimal" value="24"></div></div>
+        <div class="field"><label class="hint">Rate: 101–200</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r2" class="brate" type="text" inputmode="decimal" value="30"></div></div>
+        <div class="field"><label class="hint">Rate: 201–300</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r3" class="brate" type="text" inputmode="decimal" value="35"></div></div>
+        <div class="field"><label class="hint">Rate: 301–400</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r4" class="brate" type="text" inputmode="decimal" value="40"></div></div>
+        <div class="field"><label class="hint">Rate: 401–500</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r5" class="brate" type="text" inputmode="decimal" value="42"></div></div>
+        <div class="field"><label class="hint">Rate: 501+</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="r6" class="brate" type="text" inputmode="decimal" value="46"></div></div>
+        <div class="field"><label class="hint">FC surcharge (Rs/unit)</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs/u</span><input id="fcSur" class="brate" type="text" inputmode="decimal" value="3.23"></div></div>
+        <div class="field"><label class="hint">Electricity duty %</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">%</span><input id="edPct" class="brate" type="text" inputmode="decimal" value="1.5"></div></div>
+        <div class="field"><label class="hint">GST % (domestic: 0, commercial: 18)</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">%</span><input id="gstPct" class="brate" type="text" inputmode="decimal" value="0"></div></div>
+        <div class="field"><label class="hint">TV licence fee</label>
+          <div class="amount-box small" style="margin-top:6px"><span class="cur">Rs</span><input id="tvFee" class="brate" type="text" inputmode="decimal" value="35"></div></div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="تخمینی بل">Estimated bill</div>
+        <div class="big-num"><small>PKR</small><span id="billOut">0</span></div>
+        <div class="inwords" id="billWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Energy cost (slab-wise)</span><span class="v" id="billEnergy">—</span></div>
+        <div class="r-row"><span class="k">FC surcharge</span><span class="v neg" id="billFc">—</span></div>
+        <div class="r-row"><span class="k">Electricity duty</span><span class="v neg" id="billEd">—</span></div>
+        <div class="r-row"><span class="k">GST</span><span class="v neg" id="billGst">—</span></div>
+        <div class="r-row"><span class="k">TV fee</span><span class="v neg" id="billTv">—</span></div>
+        <div class="r-row"><span class="k">Average cost per unit</span><span class="v" id="billAvg">—</span></div>
+      </div>
+      <div class="slab-list" id="billBreak"></div>
+      <div class="stamp warn">Estimate only · verify rates from your bill</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="bill" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. CURRENCY ============ -->
+  <section class="panel" id="panel-fx">
+    <div class="inputs">
+      <h2 data-ur="کرنسی کنورٹر">Currency Converter</h2>
+      <p class="sub">Live interbank reference rates, fetched free. Open-market rates in Pakistan can differ slightly.</p>
+      <div class="field">
+        <div class="label-row"><label for="fxAmt" data-ur="رقم">Amount</label></div>
+        <div class="amount-box"><input id="fxAmt" type="text" inputmode="decimal" value="100" aria-label="Amount to convert"></div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="fxFrom" data-ur="سے">From</label></div>
+        <div class="amount-box"><select id="fxFrom">
+          <option value="USD" selected>USD — US Dollar</option>
+          <option value="PKR">PKR — Pakistani Rupee</option>
+          <option value="SAR">SAR — Saudi Riyal</option>
+          <option value="AED">AED — UAE Dirham</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+        </select></div>
+      </div>
+      <button class="swapbtn" id="fxSwap" type="button" aria-label="Swap currencies">⇅</button>
+      <div class="field">
+        <div class="label-row"><label for="fxTo" data-ur="میں">To</label></div>
+        <div class="amount-box"><select id="fxTo">
+          <option value="USD">USD — US Dollar</option>
+          <option value="PKR" selected>PKR — Pakistani Rupee</option>
+          <option value="SAR">SAR — Saudi Riyal</option>
+          <option value="AED">AED — UAE Dirham</option>
+          <option value="GBP">GBP — British Pound</option>
+          <option value="EUR">EUR — Euro</option>
+          <option value="CAD">CAD — Canadian Dollar</option>
+          <option value="AUD">AUD — Australian Dollar</option>
+        </select></div>
+      </div>
+      <button class="ghostbtn" id="fxRefresh" type="button">↻ Refresh live rates</button>
+      <div class="statusline" id="fxStatus">Loading live rates…</div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="تبدیل شدہ رقم">Converted amount</div>
+        <div class="big-num"><small id="fxToCur">PKR</small><span id="fxOut">0</span></div>
+        <div class="per" id="fxRateLine">—</div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Inverse rate</span><span class="v" id="fxInv">—</span></div>
+        <div class="r-row"><span class="k">Rates source</span><span class="v" id="fxSrc">—</span></div>
+      </div>
+      <div class="stamp" id="fxStamp">Interbank reference rate</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="fx" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 7. GST ============ -->
+  <section class="panel" id="panel-gst">
+    <div class="inputs">
+      <h2 data-ur="سیلز ٹیکس کیلکولیٹر">GST / Sales Tax Calculator</h2>
+      <p class="sub">Add tax to a base price, or pull tax out of a total. Standard rate 18%.</p>
+      <div class="field">
+        <div class="label-row">
+          <label for="gstAmt" data-ur="رقم">Amount</label>
+          <div class="toggle" id="gstMode">
+            <button class="on" data-mode="add" type="button" data-ur="ٹیکس شامل کریں">Add GST</button>
+            <button data-mode="remove" type="button" data-ur="ٹیکس نکالیں">Remove GST</button>
+          </div>
+        </div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="gstAmt" type="text" inputmode="numeric" value="10,000"></div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="gstRate" data-ur="شرح">GST rate</label><span class="hint" id="gstRateHint">18%</span></div>
+        <input type="range" id="gstRate" min="0" max="30" step="0.5" value="18">
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" id="gstHeadLabel" data-ur="کل رقم">Total with GST</div>
+        <div class="big-num"><small>PKR</small><span id="gstOut">0</span></div>
+        <div class="inwords" id="gstWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k" id="gstBaseLabel">Base price</span><span class="v" id="gstBase">—</span></div>
+        <div class="r-row"><span class="k">GST amount</span><span class="v neg" id="gstTax">—</span></div>
+      </div>
+      <div class="stamp">Standard sales tax · editable rate</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="gst" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 8. PROFIT MARGIN ============ -->
+  <section class="panel" id="panel-margin">
+    <div class="inputs">
+      <h2 data-ur="منافع کیلکولیٹر">Profit Margin Calculator</h2>
+      <p class="sub">For sellers: enter cost and selling price, see margin, markup and profit per order.</p>
+      <div class="field">
+        <div class="label-row"><label for="mCost" data-ur="لاگت">Product cost (incl. packing &amp; delivery)</label></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="mCost" type="text" inputmode="numeric" value="1,200"></div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="mPrice" data-ur="فروخت قیمت">Selling price</label></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="mPrice" type="text" inputmode="numeric" value="2,000"></div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="mOrders" data-ur="ماہانہ آرڈرز">Orders per month</label><span class="hint" id="mOrdersHint">100 orders</span></div>
+        <input type="range" id="mOrders" min="1" max="3000" step="1" value="100">
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="ماہانہ منافع">Monthly profit</div>
+        <div class="big-num"><small>PKR</small><span id="mOut">0</span></div>
+        <div class="inwords" id="mWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Profit per order</span><span class="v pos" id="mPer">—</span></div>
+        <div class="r-row"><span class="k">Profit margin (on price)</span><span class="v" id="mMargin">—</span></div>
+        <div class="r-row"><span class="k">Markup (on cost)</span><span class="v" id="mMarkup">—</span></div>
+        <div class="r-row"><span class="k">Monthly revenue</span><span class="v" id="mRev">—</span></div>
+      </div>
+      <div class="meter">
+        <div class="bar"><div class="seg int" id="segCost" style="width:60%"></div><div class="seg take" id="segProfit" style="width:40%"></div></div>
+        <div class="legend"><span><i class="dot y"></i>Cost</span><span><i class="dot g"></i>Profit</span></div>
+      </div>
+      <div class="stamp" id="mStamp">Healthy margin target: 30%+</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="margin" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 9. SAVINGS ============ -->
+  <section class="panel" id="panel-save">
+    <div class="inputs">
+      <h2 data-ur="بچت اسکیم کیلکولیٹر">Savings &amp; Profit Calculator</h2>
+      <p class="sub">For bank deposits, National Savings certificates or any fixed profit rate. Rates change — enter the current one.</p>
+      <div class="field">
+        <div class="label-row"><label for="svAmt" data-ur="سرمایہ">Investment amount</label></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="svAmt" type="text" inputmode="numeric" value="1,000,000"></div>
+        <input type="range" id="svRange" min="10000" max="50000000" step="10000" value="1000000">
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="svRate" data-ur="سالانہ شرح منافع">Annual profit rate</label><span class="hint" id="svRateHint">12%</span></div>
+        <input type="range" id="svRate" min="1" max="25" step="0.1" value="12">
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="svYears" data-ur="مدت">Duration</label><span class="hint" id="svYearsHint">5 years</span></div>
+        <input type="range" id="svYears" min="1" max="30" step="1" value="5">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label data-ur="منافع کا طریقہ">Profit handling</label>
+          <div class="toggle" id="svMode">
+            <button class="on" data-mode="payout" type="button" data-ur="ماہانہ وصولی">Monthly payout</button>
+            <button data-mode="compound" type="button" data-ur="دوبارہ سرمایہ کاری">Reinvest yearly</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" id="svHeadLabel" data-ur="ماہانہ منافع">Monthly profit</div>
+        <div class="big-num"><small>PKR</small><span id="svOut">0</span></div>
+        <div class="inwords" id="svWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Total profit earned</span><span class="v pos" id="svProfit">—</span></div>
+        <div class="r-row"><span class="k">Final value</span><span class="v" id="svFinal">—</span></div>
+        <div class="r-row"><span class="k">Growth multiple</span><span class="v" id="svX">—</span></div>
+      </div>
+      <div class="stamp warn">Profit rates change — confirm current rate</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="save" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 10. GOLD ============ -->
+  <section class="panel" id="panel-gold">
+    <div class="inputs">
+      <h2 data-ur="سونے کی قیمت">Gold Value Calculator</h2>
+      <p class="sub">Enter today's 24K per-tola rate, your weight and karat. 1 tola = 11.664 g.</p>
+      <div class="field">
+        <div class="label-row"><label for="gRate" data-ur="آج کا ریٹ">Today's 24K rate per tola</label><span class="hint">update daily</span></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="gRate" type="text" inputmode="numeric" value="400,000"></div>
+      </div>
+      <div class="field">
+        <div class="label-row"><label for="gWeight" data-ur="وزن (گرام)">Your gold weight (grams)</label><span class="hint" id="gWeightHint">10 g</span></div>
+        <input type="range" id="gWeight" min="0.5" max="500" step="0.5" value="10">
+      </div>
+      <div class="field">
+        <div class="label-row">
+          <label data-ur="کیرٹ">Karat</label>
+          <div class="toggle" id="gKarat">
+            <button class="on" data-k="24" type="button">24K</button>
+            <button data-k="22" type="button">22K</button>
+            <button data-k="21" type="button">21K</button>
+            <button data-k="18" type="button">18K</button>
+          </div>
+        </div>
+      </div>
+      <button class="ghostbtn" id="gToZakat" type="button" data-ur="یہ قیمت زکوٰۃ میں استعمال کریں">→ Use this value in Zakat calculator</button>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="سونے کی مالیت">Your gold is worth</div>
+        <div class="big-num"><small>PKR</small><span id="gOut">0</span></div>
+        <div class="inwords" id="gWords"></div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Rate per gram (24K)</span><span class="v" id="gPerGram">—</span></div>
+        <div class="r-row"><span class="k">Purity applied</span><span class="v" id="gPurity">—</span></div>
+        <div class="r-row"><span class="k">Weight in tola</span><span class="v" id="gTola">—</span></div>
+      </div>
+      <div class="stamp warn">Rates move daily · enter today's rate</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="gold" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ 11. WORDS ============ -->
+  <section class="panel" id="panel-words">
+    <div class="inputs">
+      <h2 data-ur="رقم الفاظ میں">Rupees in Words</h2>
+      <p class="sub">For cheques, invoices and legal documents — Pakistani numbering (thousand, lakh, crore, arab).</p>
+      <div class="field">
+        <div class="label-row"><label for="wIn" data-ur="رقم لکھیں">Enter amount</label></div>
+        <div class="amount-box"><span class="cur">PKR</span><input id="wIn" type="text" inputmode="numeric" value="1,250,000"></div>
+      </div>
+    </div>
+    <div class="receipt" aria-live="polite">
+      <div class="r-head">
+        <div class="eyebrow" data-ur="الفاظ میں">In words</div>
+        <div class="big-num" id="wOut" style="font-size:clamp(18px,2.6vw,24px);line-height:1.5">—</div>
+      </div>
+      <div class="r-body">
+        <div class="r-row"><span class="k">Digits</span><span class="v" id="wDigits">—</span></div>
+        <div class="r-row"><span class="k">Desi format</span><span class="v" id="wDesi">—</span></div>
+      </div>
+      <div class="stamp">Cheque-ready format</div>
+      <div class="share-row">
+        <button class="btn wa" type="button" data-share="words" data-ur="شیئر">WhatsApp Share</button>
+        <button class="btn print" type="button" onclick="window.print()" data-ur="پرنٹ">Print / PDF</button>
+      </div>
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ EMBED ============ -->
+  <div class="xtra">
+    <h2>Embed these tools on your website</h2>
+    <p class="sub">Bloggers and site owners: paste your deployed URL below, copy the code, and drop it into any HTML block.</p>
+    <div class="amount-box"><span class="cur">URL</span><input id="embedUrl" type="text" value="https://your-site.netlify.app" aria-label="Your deployed URL"></div>
+    <textarea class="embed-code" id="embedCode" readonly></textarea>
+    <button class="btn print" type="button" id="copyEmbed" style="margin-top:10px">📋 Copy embed code</button>
+  </div>
+
+  <!-- ============ FAQ ============ -->
+  <div class="xtra">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">Quick answers about how these calculators work.</p>
+    <details class="faq"><summary>Which tax slabs does the salary calculator use?</summary>
+      <p>It uses FBR's salaried-individual slabs for tax year 2026 (FY 2025-26), including the high-income surcharge on annual taxable income above Rs 10 million. It does not include tax credits, deductible allowances or employer-specific adjustments, so treat the result as a close estimate rather than a final figure.</p></details>
+    <details class="faq"><summary>How is the loan EMI calculated?</summary>
+      <p>With the standard reducing-balance formula used by banks: EMI = P × r × (1+r)^n ÷ ((1+r)^n − 1), where P is the principal, r the monthly rate and n the number of months. The schedule button shows exactly how much of each installment goes to interest versus principal every month.</p></details>
+    <details class="faq"><summary>How do I know the correct nisab for Zakat?</summary>
+      <p>The silver nisab equals the market value of 612.36 grams of silver, which changes daily. Check today's silver rate, multiply, and enter that figure in the nisab field. If your net zakatable wealth stays above nisab for one full lunar year, Zakat of 2.5% is due. For specific rulings, consult a scholar.</p></details>
+    <details class="faq"><summary>Why is the bijli bill an estimate?</summary>
+      <p>Electricity tariffs in Pakistan change through NEPRA notifications, fuel charge adjustments and quarterly adjustments, and they differ between protected and unprotected consumers. That is why every rate field is editable — copy the rates from your latest bill for an accurate estimate.</p></details>
+    <details class="faq"><summary>Where do the currency rates come from?</summary>
+      <p>From a free interbank reference-rate API, refreshed when you open the tool or press refresh. Open-market rates at exchange counters in Pakistan are usually slightly different, so expect a small gap.</p></details>
+    <details class="faq"><summary>What tax rate do freelancers pay on export income?</summary>
+      <p>IT and IT-enabled service exporters pay a final tax on gross receipts: 0.25% if registered with PSEB, otherwise 1%. This calculator also shows what the same income would cost under salaried slabs, so you can see the saving.</p></details>
+  </div>
+
+  <p class="note">
+    <b>Disclaimer:</b> All calculators on this page give estimates for general guidance only. Tax figures follow FBR's published salaried and export-income rules for tax year 2026 but exclude credits and special cases. Electricity tariffs, profit rates, gold prices and nisab values change frequently — always verify current rates from official sources before making financial decisions.
+  </p>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Which tax slabs does the salary calculator use?","acceptedAnswer":{"@type":"Answer","text":"It uses FBR's salaried-individual slabs for tax year 2026 (FY 2025-26), including the high-income surcharge on annual taxable income above Rs 10 million. It excludes tax credits and deductible allowances, so treat the result as a close estimate."}},
+    {"@type":"Question","name":"How is the loan EMI calculated?","acceptedAnswer":{"@type":"Answer","text":"With the standard reducing-balance formula: EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is principal, r the monthly rate and n the number of months."}},
+    {"@type":"Question","name":"How do I know the correct nisab for Zakat?","acceptedAnswer":{"@type":"Answer","text":"The silver nisab equals the market value of 612.36 grams of silver, which changes daily. Check today's silver rate and enter the figure in the nisab field. Zakat of 2.5% is due on net wealth held above nisab for one lunar year."}},
+    {"@type":"Question","name":"Why is the bijli bill an estimate?","acceptedAnswer":{"@type":"Answer","text":"Electricity tariffs change through NEPRA notifications and fuel charge adjustments, and differ between consumer categories. Every rate field is editable so you can copy rates from your latest bill."}},
+    {"@type":"Question","name":"Where do the currency rates come from?","acceptedAnswer":{"@type":"Answer","text":"From a free interbank reference-rate API. Open-market rates in Pakistan usually differ slightly."}},
+    {"@type":"Question","name":"What tax rate do freelancers pay on export income?","acceptedAnswer":{"@type":"Answer","text":"IT and IT-enabled service exporters pay final tax on gross receipts: 0.25% if PSEB-registered, otherwise 1%."}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- helpers ---------- */
+function num(str){ return parseFloat(String(str).replace(/[^0-9.]/g,'')) || 0; }
+function fmt(n){ return Math.round(n).toLocaleString('en-PK'); }
+function fmt2(n){ return n.toLocaleString('en-PK',{maximumFractionDigits:2,minimumFractionDigits:2}); }
+function setFill(r){ var p = (r.value - r.min) / (r.max - r.min) * 100; r.style.setProperty('--fill', p + '%'); }
+function $(id){ return document.getElementById(id); }
+
+var counters = {};
+function countTo(el, target){
+  if(reduced){ el.textContent = fmt(target); return; }
+  var id = el.id, start = counters[id] || 0;
+  if(start === target){ el.textContent = fmt(target); return; }
+  counters[id] = target;
+  var t0 = null, dur = 450;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var k = Math.min((ts - t0)/dur, 1);
+    k = 1 - Math.pow(1-k, 3);
+    el.textContent = fmt(start + (target - start) * k);
+    if(k < 1 && counters[id] === target) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function liveFormat(input, onChange){
+  input.addEventListener('input', function(){
+    var v = num(input.value);
+    input.value = v ? fmt(v) : '';
+    onChange(v);
+  });
+  input.addEventListener('blur', function(){ if(!input.value) input.value = '0'; });
+}
+
+/* ---------- number to words (Pakistani system) ---------- */
+var ONES=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+var TENS=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function under100(n){ return n<20 ? ONES[n] : (TENS[Math.floor(n/10)] + (n%10 ? ' ' + ONES[n%10] : '')); }
+function under1000(n){
+  var s='';
+  if(n>=100){ s = ONES[Math.floor(n/100)] + ' Hundred'; n%=100; if(n) s+=' '; }
+  if(n) s += under100(n);
+  return s;
+}
+function toWordsPK(n){
+  n = Math.round(Math.abs(n));
+  if(n === 0) return 'Zero';
+  var parts=[], units=[[1e9,'Arab'],[1e7,'Crore'],[1e5,'Lakh'],[1e3,'Thousand']];
+  units.forEach(function(u){
+    if(n >= u[0]){ var q = Math.floor(n/u[0]); parts.push(under1000(q) + ' ' + u[1]); n %= u[0]; }
+  });
+  if(n) parts.push(under1000(n));
+  return parts.join(' ');
+}
+function setWords(id, n, suffix){
+  var el = $(id); if(!el) return;
+  el.textContent = n > 0 ? toWordsPK(n) + ' ' + (suffix || 'Rupees') : '';
+}
+
+/* ---------- tabs ---------- */
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+    t.classList.add('active'); t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    $('panel-' + t.dataset.panel).classList.add('active');
+    if(t.dataset.panel === 'fx' && !fxLoaded) fetchRates();
+  });
+});
+
+/* ---------- theme + language ---------- */
+$('themeBtn').addEventListener('click', function(){
+  var dark = document.body.dataset.theme === 'dark';
+  document.body.dataset.theme = dark ? 'light' : 'dark';
+  this.textContent = dark ? '🌙' : '☀️';
+});
+var urduOn = false;
+$('langBtn').addEventListener('click', function(){
+  urduOn = !urduOn;
+  document.body.dataset.lang = urduOn ? 'ur' : 'en';
+  this.textContent = urduOn ? 'EN' : 'اردو';
+  document.querySelectorAll('[data-ur]').forEach(function(el){
+    if(!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = urduOn ? el.dataset.ur : el.dataset.en;
+  });
+});
+
+/* ============ 1. SALARY TAX ============ */
+function taxOnAnnual(inc){
+  var tax;
+  if(inc <= 600000) tax = 0;
+  else if(inc <= 1200000) tax = (inc - 600000) * 0.01;
+  else if(inc <= 2200000) tax = 6000 + (inc - 1200000) * 0.11;
+  else if(inc <= 3200000) tax = 116000 + (inc - 2200000) * 0.23;
+  else if(inc <= 4100000) tax = 346000 + (inc - 3200000) * 0.30;
+  else tax = 616000 + (inc - 4100000) * 0.35;
+  if(inc > 10000000) tax += tax * 0.09;
+  return tax;
+}
+function slabLabel(inc){
+  if(inc <= 600000) return ['0%','No tax — income within exempt limit'];
+  if(inc <= 1200000) return ['1%','1% on amount above Rs 600,000'];
+  if(inc <= 2200000) return ['11%','Rs 6,000 + 11% above Rs 1.2M'];
+  if(inc <= 3200000) return ['23%','Rs 116,000 + 23% above Rs 2.2M'];
+  if(inc <= 4100000) return ['30%','Rs 346,000 + 30% above Rs 3.2M'];
+  return ['35%','Rs 616,000 + 35% above Rs 4.1M'];
+}
+var salaryMode = 'monthly';
+function calcTax(){
+  var v = num($('salaryIn').value);
+  var annual = salaryMode === 'monthly' ? v * 12 : v;
+  var tax = taxOnAnnual(annual), takeA = annual - tax;
+  var rate = annual > 0 ? (tax / annual * 100) : 0;
+  countTo($('taxTakeHomeM'), takeA / 12);
+  setWords('taxWords', takeA / 12, 'Rupees per month');
+  $('taxAnnualInc').textContent = 'Rs ' + fmt(annual);
+  $('taxAnnual').textContent = '− Rs ' + fmt(tax);
+  $('taxMonthly').textContent = '− Rs ' + fmt(tax/12);
+  $('taxTakeHomeA').textContent = 'Rs ' + fmt(takeA);
+  $('taxRate').textContent = rate.toFixed(2) + '%';
+  var taxPct = annual > 0 ? Math.min(tax/annual*100, 100) : 0;
+  $('segTake').style.width = (100 - taxPct) + '%';
+  $('segTax').style.width = taxPct + '%';
+  var sl = slabLabel(annual);
+  $('slabBreak').innerHTML =
+    '<div class="sl"><span>Your slab</span><b>' + sl[0] + '</b></div>' +
+    '<div class="sl"><span>' + sl[1] + '</span><b></b></div>' +
+    (annual > 10000000 ? '<div class="sl"><span>High-income surcharge applied</span><b>+9%</b></div>' : '');
+  var stamp = $('taxStamp');
+  if(tax === 0 && annual > 0){ stamp.textContent = 'Tax free — below Rs 600,000/year'; stamp.classList.add('warn'); }
+  else { stamp.textContent = 'Tax year 2026 · FBR salaried slabs'; stamp.classList.remove('warn'); }
+}
+liveFormat($('salaryIn'), function(v){ $('salaryRange').value = Math.min(v, $('salaryRange').max); setFill($('salaryRange')); calcTax(); });
+$('salaryRange').addEventListener('input', function(){ $('salaryIn').value = fmt(this.value); setFill(this); calcTax(); });
+document.querySelectorAll('#salaryMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#salaryMode button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); salaryMode = b.dataset.mode;
+    $('salaryRange').max = salaryMode === 'monthly' ? 1000000 : 12000000;
+    setFill($('salaryRange')); calcTax();
+  });
+});
+
+/* ============ 2. FREELANCER ============ */
+var freeMode = 'monthly', psebOn = true;
+function calcFree(){
+  var v = num($('freeIn').value);
+  var annual = freeMode === 'monthly' ? v * 12 : v;
+  var rate = psebOn ? 0.0025 : 0.01;
+  var tax = annual * rate;
+  var salTax = taxOnAnnual(annual);
+  countTo($('freeOut'), tax);
+  setWords('freeWords', tax, 'Rupees per year');
+  $('freeAnnual').textContent = 'Rs ' + fmt(annual);
+  $('freeRate').textContent = (rate*100).toFixed(2) + '% final tax';
+  $('freeMonthly').textContent = '− Rs ' + fmt(tax/12);
+  $('freeVsSalary').textContent = '− Rs ' + fmt(salTax);
+  $('freeSaving').textContent = 'Rs ' + fmt(Math.max(salTax - tax, 0));
+  $('freeStamp').textContent = psebOn ? 'PSEB registered · 0.25% final tax' : 'Unregistered · 1% final tax';
+}
+liveFormat($('freeIn'), function(v){ $('freeRange').value = Math.min(v, $('freeRange').max); setFill($('freeRange')); calcFree(); });
+$('freeRange').addEventListener('input', function(){ $('freeIn').value = fmt(this.value); setFill(this); calcFree(); });
+document.querySelectorAll('#freeMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#freeMode button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); freeMode = b.dataset.mode;
+    $('freeRange').max = freeMode === 'monthly' ? 2000000 : 24000000;
+    setFill($('freeRange')); calcFree();
+  });
+});
+document.querySelectorAll('#psebMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#psebMode button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); psebOn = b.dataset.mode === 'yes'; calcFree();
+  });
+});
+
+/* ============ 3. EMI ============ */
+function emiOf(P, annualRate, years){
+  var r = annualRate/12/100, n = years*12;
+  var e = r === 0 ? P/n : P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  return isFinite(e) ? e : 0;
+}
+function calcEMI(){
+  var P = num($('loanIn').value),
+      annualRate = parseFloat($('rateIn').value),
+      years = parseInt($('tenureIn').value, 10),
+      n = years*12;
+  $('rateHint').textContent = annualRate + '%';
+  $('tenureHint').textContent = years + (years === 1 ? ' year' : ' years');
+  var emi = emiOf(P, annualRate, years), total = emi*n, interest = total-P;
+  countTo($('emiOut'), emi);
+  setWords('emiWords', emi, 'Rupees per month');
+  $('emiPrincipal').textContent = 'Rs ' + fmt(P);
+  $('emiInterest').textContent = '+ Rs ' + fmt(interest);
+  $('emiTotal').textContent = 'Rs ' + fmt(total);
+  $('emiPct').textContent = P > 0 ? (interest/P*100).toFixed(1) + '%' : '—';
+  var ip = total > 0 ? interest/total*100 : 0;
+  $('segPrin').style.width = (100-ip) + '%';
+  $('segInt').style.width = ip + '%';
+  if($('amortBox').classList.contains('open')) renderAmort();
+  if($('cmpBox').classList.contains('open')) renderCompare();
+}
+function renderAmort(){
+  var P = num($('loanIn').value),
+      r = parseFloat($('rateIn').value)/12/100,
+      years = parseInt($('tenureIn').value,10),
+      n = years*12,
+      emi = emiOf(P, parseFloat($('rateIn').value), years);
+  var bal = P, rows = '', yi = 0, yp = 0;
+  for(var m = 1; m <= n; m++){
+    var i = bal*r, p = emi-i; bal = Math.max(bal-p, 0);
+    yi += i; yp += p;
+    rows += '<tr><td>' + m + '</td><td>' + fmt(emi) + '</td><td>' + fmt(p) + '</td><td>' + fmt(i) + '</td><td>' + fmt(bal) + '</td></tr>';
+    if(m % 12 === 0 || m === n){
+      rows += '<tr class="yr"><td>Year ' + Math.ceil(m/12) + '</td><td></td><td>' + fmt(yp) + '</td><td>' + fmt(yi) + '</td><td>' + fmt(bal) + '</td></tr>';
+      yi = 0; yp = 0;
+    }
+  }
+  $('amortBox').innerHTML = '<table><thead><tr><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+function renderCompare(){
+  var A = { P:num($('loanIn').value), r:parseFloat($('rateIn').value), y:parseInt($('tenureIn').value,10) };
+  var B = { P:num($('loanIn2').value), r:parseFloat($('rateIn2').value), y:parseInt($('tenureIn2').value,10) };
+  $('rateHint2').textContent = B.r + '%';
+  $('tenureHint2').textContent = B.y + (B.y === 1 ? ' year' : ' years');
+  var eA = emiOf(A.P, A.r, A.y), eB = emiOf(B.P, B.r, B.y);
+  var iA = eA*A.y*12 - A.P, iB = eB*B.y*12 - B.P;
+  function w(a,b){ return a <= b ? 'win' : ''; }
+  $('cmpResult').innerHTML =
+    '<div class="vsline"><span>EMI</span><span><b class="' + w(eA,eB) + '">A: Rs ' + fmt(eA) + '</b> &nbsp;vs&nbsp; <b class="' + w(eB,eA) + '">B: Rs ' + fmt(eB) + '</b></span></div>' +
+    '<div class="vsline"><span>Total interest</span><span><b class="' + w(iA,iB) + '">A: Rs ' + fmt(iA) + '</b> &nbsp;vs&nbsp; <b class="' + w(iB,iA) + '">B: Rs ' + fmt(iB) + '</b></span></div>' +
+    '<div class="vsline"><span>Cheaper overall</span><span class="win"><b>' + (iA + A.P <= iB + B.P ? 'Loan A' : 'Loan B') + ' — saves Rs ' + fmt(Math.abs((iA+A.P)-(iB+B.P))) + '</b></span></div>';
+}
+liveFormat($('loanIn'), function(v){ $('loanRange').value = Math.min(v, $('loanRange').max); setFill($('loanRange')); calcEMI(); });
+$('loanRange').addEventListener('input', function(){ $('loanIn').value = fmt(this.value); setFill(this); calcEMI(); });
+[$('rateIn'), $('tenureIn')].forEach(function(r){ r.addEventListener('input', function(){ setFill(r); calcEMI(); }); });
+$('amortBtn').addEventListener('click', function(){
+  var box = $('amortBox'); box.classList.toggle('open');
+  if(box.classList.contains('open')) renderAmort();
+});
+$('cmpToggle').addEventListener('click', function(){
+  var box = $('cmpBox'); box.classList.toggle('open');
+  if(box.classList.contains('open')){ setFill($('rateIn2')); setFill($('tenureIn2')); renderCompare(); }
+});
+liveFormat($('loanIn2'), function(){ renderCompare(); });
+[$('rateIn2'), $('tenureIn2')].forEach(function(r){ r.addEventListener('input', function(){ setFill(r); renderCompare(); }); });
+
+/* ============ 4. ZAKAT ============ */
+var zFields = ['zCash','zGold','zSilver','zBiz','zDebt'];
+function calcZakat(){
+  var assets = 0;
+  zFields.forEach(function(id){ assets += num($(id).value); });
+  var liab = num($('zLiab').value), nisab = num($('zNisab').value);
+  var net = Math.max(assets - liab, 0);
+  var due = net >= nisab && nisab > 0 ? net * 0.025 : 0;
+  countTo($('zakOut'), due);
+  setWords('zakWords', due);
+  $('zakAssets').textContent = 'Rs ' + fmt(assets);
+  $('zakLiab').textContent = '− Rs ' + fmt(liab);
+  $('zakNet').textContent = 'Rs ' + fmt(net);
+  $('zakNisab').textContent = 'Rs ' + fmt(nisab);
+  var stamp = $('zakStamp');
+  if(assets === 0){ stamp.textContent = 'Enter your assets to begin'; stamp.classList.remove('warn'); }
+  else if(due > 0){ stamp.textContent = 'Zakat is due — wealth above nisab'; stamp.classList.remove('warn'); }
+  else { stamp.textContent = 'No Zakat due — below nisab threshold'; stamp.classList.add('warn'); }
+}
+document.querySelectorAll('.zin').forEach(function(inp){ liveFormat(inp, calcZakat); });
+
+/* ============ 5. BIJLI ============ */
+function calcBill(){
+  var units = parseInt($('unitsIn').value, 10);
+  $('unitsHint').textContent = units + ' units';
+  var rates = [num($('r1').value), num($('r2').value), num($('r3').value), num($('r4').value), num($('r5').value), num($('r6').value)];
+  var caps = [100,100,100,100,100,Infinity];
+  var left = units, energy = 0, breakRows = '', lo = 1;
+  for(var i = 0; i < 6 && left > 0; i++){
+    var take = Math.min(left, caps[i]);
+    var cost = take * rates[i];
+    energy += cost;
+    var hi = lo + take - 1;
+    breakRows += '<div class="sl"><span>' + lo + '–' + hi + ' units × Rs ' + rates[i] + '</span><b>Rs ' + fmt(cost) + '</b></div>';
+    lo = hi + 1; left -= take;
+  }
+  var fc = units * num($('fcSur').value);
+  var ed = (energy + fc) * num($('edPct').value) / 100;
+  var gst = (energy + fc + ed) * num($('gstPct').value) / 100;
+  var tv = num($('tvFee').value);
+  var total = energy + fc + ed + gst + tv;
+  countTo($('billOut'), total);
+  setWords('billWords', total);
+  $('billEnergy').textContent = 'Rs ' + fmt(energy);
+  $('billFc').textContent = '+ Rs ' + fmt(fc);
+  $('billEd').textContent = '+ Rs ' + fmt(ed);
+  $('billGst').textContent = '+ Rs ' + fmt(gst);
+  $('billTv').textContent = '+ Rs ' + fmt(tv);
+  $('billAvg').textContent = units > 0 ? 'Rs ' + fmt2(total/units) + ' /unit' : '—';
+  $('billBreak').innerHTML = breakRows;
+}
+$('unitsIn').addEventListener('input', function(){ setFill(this); calcBill(); });
+document.querySelectorAll('.brate').forEach(function(inp){
+  inp.addEventListener('input', calcBill);
+});
+
+/* ============ 6. CURRENCY ============ */
+var fxRates = { USD:1, PKR:281, SAR:3.75, AED:3.6725, GBP:0.79, EUR:0.92, CAD:1.37, AUD:1.52 };
+var fxLoaded = false, fxLive = false;
+function calcFx(){
+  var amt = num($('fxAmt').value);
+  var from = $('fxFrom').value, to = $('fxTo').value;
+  var rate = fxRates[to] / fxRates[from];
+  var out = amt * rate;
+  $('fxToCur').textContent = to;
+  $('fxOut').textContent = out >= 100 ? fmt(out) : fmt2(out);
+  $('fxRateLine').textContent = '1 ' + from + ' = ' + (rate >= 100 ? fmt(rate) : fmt2(rate)) + ' ' + to;
+  $('fxInv').textContent = '1 ' + to + ' = ' + fmt2(1/rate) + ' ' + from;
+  $('fxSrc').textContent = fxLive ? 'Live interbank rates' : 'Offline fallback — press refresh';
+  $('fxStamp').textContent = fxLive ? 'Live interbank reference rate' : 'Offline rates — may be outdated';
+  $('fxStamp').classList.toggle('warn', !fxLive);
+}
+function fetchRates(){
+  fxLoaded = true;
+  $('fxStatus').textContent = 'Loading live rates…';
+  fetch('https://open.er-api.com/v6/latest/USD')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d && d.rates){
+        Object.keys(fxRates).forEach(function(k){ if(d.rates[k]) fxRates[k] = d.rates[k]; });
+        fxLive = true;
+        $('fxStatus').textContent = '✓ Live rates loaded ' + new Date().toLocaleTimeString();
+      } else { throw new Error('bad data'); }
+      calcFx();
+    })
+    .catch(function(){
+      fxLive = false;
+      $('fxStatus').textContent = '⚠ Could not fetch live rates — using approximate offline rates.';
+      calcFx();
+    });
+}
+$('fxAmt').addEventListener('input', function(){
+  var v = num(this.value); this.value = v ? fmt(v) : '';
+  calcFx();
+});
+[$('fxFrom'), $('fxTo')].forEach(function(s){ s.addEventListener('change', calcFx); });
+$('fxSwap').addEventListener('click', function(){
+  var f = $('fxFrom').value;
+  $('fxFrom').value = $('fxTo').value;
+  $('fxTo').value = f;
+  calcFx();
+});
+$('fxRefresh').addEventListener('click', fetchRates);
+
+/* ============ 7. GST ============ */
+var gstMode = 'add';
+function calcGst(){
+  var amt = num($('gstAmt').value), rate = parseFloat($('gstRate').value);
+  $('gstRateHint').textContent = rate + '%';
+  var base, tax, total;
+  if(gstMode === 'add'){ base = amt; tax = amt*rate/100; total = amt+tax;
+    $('gstHeadLabel').textContent = urduOn ? 'کل رقم' : 'Total with GST';
+    $('gstBaseLabel').textContent = 'Base price';
+    countTo($('gstOut'), total);
+    setWords('gstWords', total);
+    $('gstBase').textContent = 'Rs ' + fmt(base);
+  } else { total = amt; base = amt/(1+rate/100); tax = total-base;
+    $('gstHeadLabel').textContent = urduOn ? 'اصل قیمت' : 'Price without GST';
+    $('gstBaseLabel').textContent = 'Total entered';
+    countTo($('gstOut'), base);
+    setWords('gstWords', base);
+    $('gstBase').textContent = 'Rs ' + fmt(total);
+  }
+  $('gstTax').textContent = 'Rs ' + fmt(tax);
+}
+liveFormat($('gstAmt'), calcGst);
+$('gstRate').addEventListener('input', function(){ setFill(this); calcGst(); });
+document.querySelectorAll('#gstMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#gstMode button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); gstMode = b.dataset.mode; calcGst();
+  });
+});
+
+/* ============ 8. MARGIN ============ */
+function calcMargin(){
+  var cost = num($('mCost').value), price = num($('mPrice').value),
+      orders = parseInt($('mOrders').value, 10);
+  $('mOrdersHint').textContent = orders + ' orders';
+  var profit = price-cost, monthly = profit*orders;
+  var margin = price > 0 ? profit/price*100 : 0;
+  var markup = cost > 0 ? profit/cost*100 : 0;
+  countTo($('mOut'), monthly);
+  setWords('mWords', monthly, 'Rupees per month');
+  $('mPer').textContent = 'Rs ' + fmt(profit);
+  $('mMargin').textContent = margin.toFixed(1) + '%';
+  $('mMarkup').textContent = markup.toFixed(1) + '%';
+  $('mRev').textContent = 'Rs ' + fmt(price*orders);
+  var cp = price > 0 ? Math.min(Math.max(cost/price*100,0),100) : 0;
+  $('segCost').style.width = cp + '%';
+  $('segProfit').style.width = (100-cp) + '%';
+  var st = $('mStamp');
+  if(profit < 0){ st.textContent = 'Loss — selling below cost'; st.classList.add('warn'); }
+  else if(margin >= 30){ st.textContent = 'Healthy margin · ' + margin.toFixed(0) + '%'; st.classList.remove('warn'); }
+  else { st.textContent = 'Thin margin — target 30%+'; st.classList.add('warn'); }
+}
+liveFormat($('mCost'), calcMargin);
+liveFormat($('mPrice'), calcMargin);
+$('mOrders').addEventListener('input', function(){ setFill(this); calcMargin(); });
+
+/* ============ 9. SAVINGS ============ */
+var svModeV = 'payout';
+function calcSave(){
+  var P = num($('svAmt').value), rate = parseFloat($('svRate').value),
+      years = parseInt($('svYears').value, 10);
+  $('svRateHint').textContent = rate + '%';
+  $('svYearsHint').textContent = years + (years === 1 ? ' year' : ' years');
+  var profit, finalV, headline;
+  if(svModeV === 'payout'){
+    var monthly = P*rate/100/12;
+    profit = monthly*12*years; finalV = P+profit; headline = monthly;
+    $('svHeadLabel').textContent = urduOn ? 'ماہانہ منافع' : 'Monthly profit';
+    setWords('svWords', monthly, 'Rupees per month');
+  } else {
+    finalV = P*Math.pow(1+rate/100, years);
+    profit = finalV-P; headline = finalV;
+    $('svHeadLabel').textContent = urduOn ? 'حتمی رقم' : 'Final value';
+    setWords('svWords', finalV);
+  }
+  countTo($('svOut'), headline);
+  $('svProfit').textContent = 'Rs ' + fmt(profit);
+  $('svFinal').textContent = 'Rs ' + fmt(finalV);
+  $('svX').textContent = P > 0 ? (finalV/P).toFixed(2) + '×' : '—';
+}
+liveFormat($('svAmt'), function(v){ $('svRange').value = Math.min(v, $('svRange').max); setFill($('svRange')); calcSave(); });
+$('svRange').addEventListener('input', function(){ $('svAmt').value = fmt(this.value); setFill(this); calcSave(); });
+[$('svRate'), $('svYears')].forEach(function(r){ r.addEventListener('input', function(){ setFill(r); calcSave(); }); });
+document.querySelectorAll('#svMode button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#svMode button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); svModeV = b.dataset.mode; calcSave();
+  });
+});
+
+/* ============ 10. GOLD ============ */
+var karat = 24, lastGoldValue = 0;
+function calcGold(){
+  var rateTola = num($('gRate').value), grams = parseFloat($('gWeight').value);
+  $('gWeightHint').textContent = grams + ' g';
+  var perGram = rateTola/11.664;
+  var value = perGram*grams*(karat/24);
+  lastGoldValue = value;
+  countTo($('gOut'), value);
+  setWords('gWords', value);
+  $('gPerGram').textContent = 'Rs ' + fmt(perGram);
+  $('gPurity').textContent = karat + 'K — ' + (karat/24*100).toFixed(1) + '%';
+  $('gTola').textContent = (grams/11.664).toFixed(3) + ' tola';
+}
+liveFormat($('gRate'), calcGold);
+$('gWeight').addEventListener('input', function(){ setFill(this); calcGold(); });
+document.querySelectorAll('#gKarat button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#gKarat button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); karat = parseInt(b.dataset.k, 10); calcGold();
+  });
+});
+$('gToZakat').addEventListener('click', function(){
+  $('zGold').value = fmt(lastGoldValue);
+  calcZakat();
+  document.querySelector('[data-panel="zakat"]').click();
+});
+
+/* ============ 11. WORDS ============ */
+function desiFmt(n){
+  n = Math.round(n);
+  var s = String(n);
+  if(s.length <= 3) return s;
+  var last3 = s.slice(-3), rest = s.slice(0,-3);
+  return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
+}
+function calcWords(){
+  var v = num($('wIn').value);
+  $('wOut').textContent = v > 0 ? toWordsPK(v) + ' Rupees Only' : '—';
+  $('wDigits').textContent = 'Rs ' + fmt(v);
+  $('wDesi').textContent = 'Rs ' + desiFmt(v);
+}
+liveFormat($('wIn'), calcWords);
+
+/* ============ WHATSAPP SHARE ============ */
+function shareText(kind){
+  var u = location.href;
+  switch(kind){
+    case 'tax': return 'My monthly take-home after FBR tax: Rs ' + $('taxTakeHomeM').textContent + ' (tax: ' + $('taxMonthly').textContent + '/month). Calculate yours free: ' + u;
+    case 'free': return 'Freelancer tax on my export income: Rs ' + $('freeOut').textContent + '/year. Check yours: ' + u;
+    case 'emi': return 'Loan EMI: Rs ' + $('emiOut').textContent + '/month, total interest ' + $('emiInterest').textContent + '. Calculate yours: ' + u;
+    case 'zakat': return 'My Zakat calculation: Rs ' + $('zakOut').textContent + ' payable. Calculate yours: ' + u;
+    case 'bill': return 'My estimated bijli bill: Rs ' + $('billOut').textContent + '. Estimate yours: ' + u;
+    case 'fx': return 'Currency: ' + $('fxRateLine').textContent + '. Convert free: ' + u;
+    case 'gst': return 'GST calculation: Rs ' + $('gstOut').textContent + ' (' + $('gstTax').textContent + ' tax). Calculate: ' + u;
+    case 'margin': return 'My monthly profit: Rs ' + $('mOut').textContent + ' at ' + $('mMargin').textContent + ' margin. Calculate yours: ' + u;
+    case 'save': return 'Savings projection: ' + $('svOut').textContent + ' (' + $('svHeadLabel').textContent + '). Calculate: ' + u;
+    case 'gold': return 'My gold is worth Rs ' + $('gOut').textContent + ' today. Calculate yours: ' + u;
+    case 'words': return $('wDigits').textContent + ' = ' + $('wOut').textContent + ' — convert numbers to words: ' + u;
+    default: return 'Free Pakistani finance calculators: ' + u;
+  }
+}
+document.querySelectorAll('[data-share]').forEach(function(b){
+  b.addEventListener('click', function(){
+    window.open('https://wa.me/?text=' + encodeURIComponent(shareText(b.dataset.share)), '_blank');
+  });
+});
+
+/* ============ EMBED ============ */
+function buildEmbed(){
+  var url = $('embedUrl').value.trim() || 'https://your-site.netlify.app';
+  $('embedCode').value = '<iframe src="' + url + '" style="width:100%;height:950px;border:0;border-radius:16px" title="PKR Finance Tools" loading="lazy"></iframe>';
+}
+$('embedUrl').addEventListener('input', buildEmbed);
+$('copyEmbed').addEventListener('click', function(){
+  var ta = $('embedCode');
+  ta.select(); ta.setSelectionRange(0, 9999);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){}
+  if(!ok && navigator.clipboard) navigator.clipboard.writeText(ta.value);
+  this.textContent = '✓ Copied!';
+  var btn = this;
+  setTimeout(function(){ btn.textContent = '📋 Copy embed code'; }, 1600);
+});
+
+/* ---------- init ---------- */
+document.querySelectorAll('input[type=range]').forEach(setFill);
+calcTax(); calcFree(); calcEMI(); calcZakat(); calcBill(); calcFx(); calcGst(); calcMargin(); calcSave(); calcGold(); calcWords(); buildEmbed();
+fetchRates();
+})();
+</script>
+</body>
+</html>
